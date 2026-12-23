@@ -6,6 +6,7 @@
 import { projects, traceLabels } from "./data.js";
 import { createFlow } from "./flow.js";
 import { createScore } from "./score.js";
+import { mountXray } from "./xray.js";
 import { mountVisuals } from "./visuals.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -108,8 +109,29 @@ function paintSound(on) {
   if (soundLabel) soundLabel.textContent = on ? "Sound on" : "Sound off";
 }
 
+/* how far down the page the reader is, 0 at the top and 1 at the end:
+   the score uses it to bring its layers in one by one */
+function scrollDepth() {
+  const doc = document.documentElement;
+  const span = Math.max(1, doc.scrollHeight - window.innerHeight);
+  return Math.max(0, Math.min(1, window.scrollY / span));
+}
+
+let depthQueued = false;
+function pumpDepth() {
+  if (depthQueued) return;
+  depthQueued = true;
+  requestAnimationFrame(() => {
+    depthQueued = false;
+    score.setDepth(scrollDepth());
+  });
+}
+window.addEventListener("scroll", pumpDepth, { passive: true });
+window.addEventListener("resize", pumpDepth);
+
 async function turnSoundOn() {
   try {
+    score.setDepth(scrollDepth());
     await score.start();
     paintSound(true);
     localStorage.setItem(SOUND_KEY, "on");
@@ -258,6 +280,7 @@ buildDemo();
 /* ---------------- the new project cards' animated graphics ---------------- */
 
 mountVisuals();
+mountXray(document.querySelector('svg[data-visual="ecg"]'));
 
 /* ---------------- systems filter ---------------- */
 

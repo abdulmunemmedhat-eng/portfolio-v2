@@ -494,7 +494,7 @@ export const newWork = [
     visual: {
       key: "ecg",
       color: "#fb7185",
-      alt: "An animated beating heart beside a scrolling ECG trace, with the beat and the trace in step.",
+      alt: "An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath.",
     },
   },
   {

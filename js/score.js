@@ -54,6 +54,12 @@ const STAGES = {
 const DEGREES = [0, 2, 4, 3, 5, 4, 2, 1];
 const midiToHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
+/* How deep into the page the reader is decides how much of the piece they hear.
+   At the top it is a drone and the odd pluck; every layer below arrives at its
+   own depth, so the music fills in as they go down rather than switching on. */
+const smooth = (x) => x * x * (3 - 2 * x);
+const GATES = { drone: 0, pad: 0, pluck: 0, arp: 0.12, bell: 0.42, kick: 0.28, shaker: 0.18 };
+
 export function createScore() {
   let ctx = null;
   let master = null;
@@ -65,6 +71,9 @@ export function createScore() {
   let degree = 0;
   let stage = "input";
   let playing = false;
+  let depth = 0;
+  let airGain = null;
+  let lastDepthAt = 0;
   let noiseBuffer = null;
 
   function makeNoise() {
@@ -151,7 +160,23 @@ export function createScore() {
       return osc;
     });
 
-    voices = { droneGain, droneSine, droneSaw, droneFilter, padGain, padFilter, padOscs };
+    // a high shimmer that only appears once the reader is well down the page
+    airGain = ctx.createGain();
+    airGain.gain.value = 0;
+    airGain.connect(master);
+    airGain.connect(reverb);
+    const airOscs = [0, 1].map((i) => {
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.detune.value = i ? 6 : -6;
+      const g = ctx.createGain();
+      g.gain.value = 0.10;
+      osc.connect(g).connect(airGain);
+      osc.start();
+      return osc;
+    });
+
+    voices = { droneGain, droneSine, droneSaw, droneFilter, padGain, padFilter, padOscs, airOscs };
     tuneStage(stage, 0.01);
   }
 
@@ -177,6 +202,27 @@ export function createScore() {
     const L = cfg.layers;
     voices.droneGain.gain.setTargetAtTime(L.drone, now, glide * 0.35);
     voices.padGain.gain.setTargetAtTime(L.pad, now, glide * 0.35);
+
+    const air = Math.max(0, (depth - 0.5) / 0.5);
+    voices.airOscs.forEach((osc, i) => {
+      osc.frequency.setTargetAtTime(midiToHz(root + 24 + (i ? 7 : 0)), now, glide * 0.6);
+    });
+    if (airGain) airGain.gain.setTargetAtTime(0.028 * smooth(Math.min(1, air)), now, glide * 0.5);
+  }
+
+  /* called on scroll: glide the mix toward the new depth */
+  function applyDepth(glide = 0.9) {
+    if (!ctx || !voices) return;
+    const now = ctx.currentTime;
+    const cfg = STAGES[stage] || STAGES.input;
+    const L = cfg.layers;
+    const k = 0.32 + 0.68 * smooth(Math.min(1, Math.max(0, depth)));
+    voices.droneGain.gain.setTargetAtTime(L.drone * (0.75 + 0.25 * k), now, glide * 0.5);
+    voices.padGain.gain.setTargetAtTime(L.pad * k, now, glide * 0.5);
+    voices.droneFilter.frequency.setTargetAtTime(240 + cfg.bpm * 2.2 + 420 * depth, now, glide * 0.6);
+    voices.padFilter.frequency.setTargetAtTime(620 + cfg.bpm * 3.0 + 900 * depth, now, glide * 0.6);
+    const air = Math.max(0, (depth - 0.5) / 0.5);
+    if (airGain) airGain.gain.setTargetAtTime(0.028 * smooth(Math.min(1, air)), now, glide * 0.6);
   }
 
   function env(node, when, peak, attack, decay) {
@@ -263,7 +309,12 @@ export function createScore() {
 
   function schedule(when, s) {
     const cfg = STAGES[stage] || STAGES.input;
-    const L = cfg.layers;
+    const k = 0.32 + 0.68 * smooth(Math.min(1, Math.max(0, depth)));
+    const L = {};
+    Object.keys(cfg.layers).forEach((name) => {
+      const gate = GATES[name] == null ? 0 : GATES[name];
+      L[name] = depth >= gate ? cfg.layers[name] * k : 0;
+    });
     const beat = s % 16;
 
     switch (cfg.pattern) {
@@ -365,11 +416,21 @@ export function createScore() {
     get playing() {
       return playing;
     },
+    setDepth(v) {
+      const next = Math.max(0, Math.min(1, v));
+      if (Math.abs(next - depth) < 0.004) return;
+      depth = next;
+      if (!ctx) return;
+      const now = performance.now();
+      if (now - lastDepthAt < 220) return;
+      lastDepthAt = now;
+      applyDepth(1.1);
+    },
     setStage(name) {
       if (!STAGES[name] || name === stage) return;
       stage = name;
       if (!ctx) return;
-      tuneStage(name, 1.2);
+      tuneStage(name, 2.4);
       if (playing) {
         // a soft marker that the movement changed
         const now = ctx.currentTime + 0.02;

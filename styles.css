@@ -1770,11 +1770,13 @@ html:not(.js) .card-foot button {
   background: #080b12;
 }
 
-.card--new .shot canvas {
+.card--new .shot canvas,
+.card--new .shot svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
 }
 
 .card--new .new-body {
