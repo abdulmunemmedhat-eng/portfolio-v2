@@ -1819,29 +1819,7 @@ html:not(.js) .card .strip { display: none; }
   background: var(--viz, var(--accent));
 }
 
-html:not(.js) .card .strip {
-  position: relative;
-  height: 124px;
-  margin: -20px -20px 14px;
-  border-bottom: 1px solid var(--line);
-  border-radius: var(--radius) var(--radius) 0 0;
-  overflow: hidden;
-  background: #080b12;
-}
-
-.card .strip canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-html:not(.js) .card .strip { display: none; }
-
-.card--new .shot {
-  display: none;
-}
+html:not(.js) .card--new .shot { display: none; }
 
 @media (max-width: 760px) {
   .new-work {
