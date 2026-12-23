@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og-image</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #070a0f;
+    color: #eef3f9;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow: hidden;
+  }
+  .tint {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(600px 420px at 88% 8%, rgba(103, 232, 249, 0.16), transparent 70%),
+      radial-gradient(520px 400px at 12% 96%, rgba(251, 113, 133, 0.16), transparent 72%),
+      radial-gradient(700px 500px at 60% 50%, rgba(167, 139, 250, 0.1), transparent 75%);
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(760px 480px at 70% 40%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(760px 480px at 70% 40%, #000 20%, transparent 78%);
+    opacity: 0.55;
+  }
+  .frame {
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+  }
+  .inner {
+    position: absolute;
+    inset: 0;
+    padding: 66px 76px 56px;
+    display: flex;
+    flex-direction: column;
+  }
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 17px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #67e8f9;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #67e8f9;
+    display: block;
+  }
+  h1 {
+    margin-top: 26px;
+    font-size: 92px;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    font-weight: 660;
+  }
+  h1 span { display: block; color: #b9c6d6; font-weight: 420; }
+  .role {
+    margin-top: 22px;
+    font-size: 27px;
+    font-weight: 520;
+    color: #eef3f9;
+  }
+  .role em { font-style: normal; color: #94a3b8; font-weight: 400; }
+  .stats {
+    display: flex;
+    gap: 46px;
+    margin-top: 42px;
+  }
+  .stats div {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: #8b99ab;
+  }
+  .stats b {
+    display: block;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    color: #eef3f9;
+    margin-bottom: 4px;
+  }
+  .stats div:nth-child(1) b { color: #67e8f9; }
+  .stats div:nth-child(2) b { color: #a78bfa; }
+  .stats div:nth-child(3) b { color: #34d399; }
+  .pipe {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .stage {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c6d1de;
+  }
+  .stage b { font-weight: 400; color: #8b99ab; font-size: 13px; }
+  .stage s { text-decoration: none; width: 7px; height: 7px; border-radius: 2px; display: block; }
+  .arrow { color: #4a5568; margin: 0 16px; font-size: 15px; }
+  .meta {
+    position: absolute;
+    right: 76px;
+    top: 70px;
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: #8b99ab;
+    line-height: 2;
+  }
+  .meta b { color: #34d399; font-weight: 400; }
+</style>
+</head>
+<body>
+  <div class="tint"></div>
+  <div class="grid"></div>
+  <div class="frame"></div>
+  <div class="meta">
+    POST /classify<br>
+    <b>200 OK</b><br>
+    six categories
+  </div>
+  <div class="inner">
+    <div class="eyebrow"><i></i>AI &amp; machine learning engineer</div>
+    <h1>Abdulmunem<span>Medhat</span></h1>
+    <p class="role">Arabic NLP · retrieval · computer vision <em>· FastAPI, end to end</em></p>
+    <div class="stats">
+      <div><b>9</b>systems shipped</div>
+      <div><b>6</b>complaint categories routed</div>
+      <div><b>0.8 MB</b>served classifier</div>
+    </div>
+    <div class="pipe">
+      <div class="stage"><b>01</b><s style="background:#67e8f9"></s>Input</div>
+      <div class="arrow">→</div>
+      <div class="stage"><b>02</b><s style="background:#fbbf24"></s>Preprocessing</div>
+      <div class="arrow">→</div>
+      <div class="stage"><b>03</b><s style="background:#a78bfa"></s>Model</div>
+      <div class="arrow">→</div>
+      <div class="stage"><b>04</b><s style="background:#34d399"></s>Evaluation</div>
+      <div class="arrow">→</div>
+      <div class="stage"><b>05</b><s style="background:#fb7185"></s>Deploy</div>
+    </div>
+  </div>
+</body>
+</html>
