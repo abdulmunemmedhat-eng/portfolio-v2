@@ -386,9 +386,10 @@ const ecg = {
     };
 
     /* the previous pass, still on the glass */
-    stroke(penX, W, 2, "rgba(103,232,249,0.30)", null);
-    /* the pass being written now */
+    stroke(penX, W, 1.4, "rgba(103,232,249,0.16)", null);
+    /* the pass being written now, with a hot tail behind the pen */
     if (penX > 0) stroke(0, penX, 2.2, "#67e8f9", "rgba(103,232,249,0.75)");
+    if (penX > 4) stroke(Math.max(0, penX - W * 0.10), penX, 2.8, "#e6feff", "rgba(103,232,249,0.95)");
 
     /* the pen: a soft scan band and a hot dot on the line */
     const band = ctx.createLinearGradient(penX - W * 0.07, 0, penX + 1, 0);
@@ -399,6 +400,7 @@ const ecg = {
 
     const penY = baseY - val(penX) * amp;
     ctx.save();
+    ctx.globalAlpha = 1;
     ctx.fillStyle = "#f2ffff";
     ctx.shadowColor = "rgba(103,232,249,0.95)";
     ctx.shadowBlur = 18;
@@ -416,11 +418,14 @@ const ecg = {
     /* a short ripple that leaves the heart on each contraction */
     const ripple = seg(p, 0.29, 0.55);
     if (ripple > 0 && ripple < 1) {
-      ctx.strokeStyle = rgba(C.color, 0.20 * (1 - ripple));
-      ctx.lineWidth = 1;
+      ctx.save();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = rgba(C.color, 0.16 * (1 - ripple));
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(cx, cy, s * (1.05 + 0.55 * ease(ripple)), -0.6, Math.PI * 1.35);
+      ctx.arc(cx, cy, s * (1.02 + 0.26 * ease(ripple)), -0.6, Math.PI * 1.35);
       ctx.stroke();
+      ctx.restore();
     }
 
     heartAnatomy(ctx, cx, cy, s, rot);
