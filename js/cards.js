@@ -596,13 +596,12 @@ const imgcls = {
 };
 
 /* --------------------------------------------------------------- ocrheat */
-const OCR_WORDS = [
-  "تقرير", "عن", "أداء", "النموذج", "على", "صفحات", "مطبوعة", "بالعربية",
-  "قياس", "دقة", "التعرف", "الكلمات", "مراجعة", "الأخطاء", "تحسين", "النتائج",
-  "ثمانية", "صفحات", "تجريبية", "طريقة", "واضحة", "للقراءة", "تحليل", "البيانات",
-  "نسبة", "الخطأ", "بعد", "المراجعة", "قبل", "التحسين", "مقارنة", "عشوائية",
-  "مقياس", "الثقة", "لكل", "كلمة", "موضع", "يستحق", "النظر",
-];
+/* The prose is the corpus the study measures: the opening of the Arabic
+   Wikipedia article on Cairo, from data/corpus/clean/p00.json (CC BY-SA). */
+const OCR_TEXT =
+  "القاهرة هي عاصمة جمهورية مصر العربية وأكبر وأهم مدنها، وتعد أكبر مدينة عربية من حيث تعداد السكان والمساحة، وتحتل المركز الثاني أفريقيًا والسابع عشر عالميًا من حيث التعداد السكاني، كما أنها جزء من أكبر تجمع حضري في إفريقيا والوطن العربي والشرق الأوسط. تعد منطقة القاهرة الكبرى الثانية عشرة من حيث عدد السكان في العالم حيث يبلغ عدد سكانها 21,322,750 مليون نسمة حسب إحصائيات عام 2021.";
+
+const OCR_TOKENS = OCR_TEXT.split(/\s+/).filter(Boolean);
 
 const hash01 = (n) => {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -645,7 +644,8 @@ const ocrheat = {
 
     let line = 0, x = R, y = top, wi = 0;
     while (line < maxLines && wi < 260) {
-      const word = OCR_WORDS[Math.floor(hash01(wi * 3.7 + 5.1) * OCR_WORDS.length)];
+      if (wi >= OCR_TOKENS.length) break;
+      const word = OCR_TOKENS[wi];
       const r = hash01(wi * 7.3 + 1.7);
       const conf = r < 0.93 ? 84 + hash01(wi * 3.1 + 9.4) * 16 : 46 + hash01(wi * 5.7 + 2.2) * 38;
       ctx.font = `400 ${fs}px "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", "Geeza Pro", system-ui, sans-serif`;
