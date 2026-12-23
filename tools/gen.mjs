@@ -20,6 +20,7 @@ import {
   metrics,
   audit,
   programs,
+  education,
   certifications,
   activities,
   projects,
@@ -121,6 +122,17 @@ const programItems = programs
             <h4>${esc(p.title)}</h4>
             <p class="sub">${esc(p.subtitle)}</p>
             <ul>${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+          </li>`
+  )
+  .join("\n");
+
+const eduItems = education
+  .map(
+    (e) => `          <li>
+            <div><span class="c-title">${esc(e.title)}</span><span class="c-issuer">${esc(
+      e.org
+    )}${e.note ? ` · ${esc(e.note)}` : ""}</span></div>
+            <span class="c-date">${esc(e.date)}</span>
           </li>`
   )
   .join("\n");
@@ -315,7 +327,7 @@ ${rail}
               Download CV
             </a>
             <a class="btn" href="mailto:${attr(site.email)}">Email me</a>
-            <a class="btn" href="#systems">See the nine systems</a>
+            <a class="btn" href="#new-work">See all eleven projects</a>
           </div>
           <p class="hero-facts">
             <span><span class="k">Mail</span><a href="mailto:${attr(site.email)}">${esc(
@@ -409,8 +421,8 @@ ${afterItems}
 
       <div class="block">
         <div class="block-head">
-          <h3 class="block-title">Five recipes, one response shape</h3>
-          <p class="block-note">The decision at the top of this page is the shape every system here returns.</p>
+          <h3 class="block-title">Five recipes</h3>
+          <p class="block-note">The decision at the top of this page is the shape the shipped classifier returns: a label, a confidence, and the reason behind it. The retrieval assistant returns citations; the calibration study returns AUC and ECE, not one decision.</p>
         </div>
         <ul class="recipes">
 ${recipeItems}
@@ -459,7 +471,11 @@ ${programItems}
             </ul>
           </div>
           <div>
-            <div class="block-head"><h3 class="block-title">Certifications</h3></div>
+            <div class="block-head"><h3 class="block-title">Education</h3></div>
+            <ul class="certs">
+${eduItems}
+            </ul>
+            <div class="block-head" style="margin-top:26px"><h3 class="block-title">Certifications</h3></div>
             <ul class="certs">
 ${certItems}
             </ul>
@@ -485,7 +501,7 @@ ${activityItems}
       <div class="block" id="new-work">
         <div class="block-head">
           <h3 class="block-title">New work</h3>
-          <p class="block-note">Two projects added this week. The nine systems below are unchanged.</p>
+          <p class="block-note">Both added in December 2026. The nine systems below are unchanged.</p>
         </div>
         <ul class="new-work">
 ${newWorkCards}
@@ -495,7 +511,7 @@ ${newWorkCards}
       <div class="block" id="systems">
         <div class="filters" id="filters" role="group" aria-label="Filter systems by area">
 ${filterButtons}
-          <span class="count" id="filter-count" aria-live="polite">9 systems</span>
+          <span class="count" id="filter-count" aria-live="polite">${projects.length} of ${projects.length + newWork.length} shown</span>
         </div>
         <ul class="systems">
 ${projectCards}
@@ -539,7 +555,7 @@ ${projectCards}
 
 <noscript>
   <p class="noscript">
-    Everything on this page is readable without JavaScript: the five stages, all nine systems, the numbers and
+    Everything on this page is readable without JavaScript: the five stages, all eleven projects, the numbers and
     the links. Scripting adds the live background, the generated sound and the per-project pipeline view.
   </p>
 </noscript>

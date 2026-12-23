@@ -286,6 +286,7 @@ const filterBar = $("#filters");
 if (filterBar) {
   const cards = $$("#systems .card");
   const countEl = $("#filter-count");
+  const total = cards.length + $$(".new-work .card").length;
   const buttons = $$("button", filterBar);
 
   const apply = (cat) => {
@@ -296,7 +297,7 @@ if (filterBar) {
       if (match) shown += 1;
     });
     buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === cat ? "true" : "false"));
-    if (countEl) countEl.textContent = shown + (shown === 1 ? " system" : " systems");
+    if (countEl) countEl.textContent = shown + " of " + total + " shown";
   };
 
   buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.cat)));

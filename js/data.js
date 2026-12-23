@@ -70,7 +70,7 @@ export const stages = [
     hint: "the response",
     headline: "Shipped, linked, running.",
     lede:
-      "Nine systems, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.",
+      "Eleven projects, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.",
   },
 ];
 
@@ -256,6 +256,15 @@ export const programs = [
   },
 ];
 
+export const education = [
+  {
+    title: "B.Sc. Computer Science (Artificial Intelligence)",
+    org: "Egyptian E-Learning University (EELU) · Faculty of Computers and Information",
+    note: "GPA 3.0 / 4.0",
+    date: "2023 – 2027 (expected)",
+  },
+];
+
 export const certifications = [
   { title: "ChatGPT Advanced Data Analysis", issuer: "Vanderbilt University (Coursera)", date: "Nov 2026" },
   { title: "AI for Data Analysis", issuer: "Google (Coursera)", date: "Nov 2026" },
@@ -272,7 +281,7 @@ export const activities = [
   { title: "MLOps MENA hands-on workshop", subtitle: "Participant · Badr University in Assiut", date: "Dec 2026" },
 ];
 
-/* ---- 05 Deploy: the nine systems ---- */
+/* ---- 05 Deploy: the nine systems in the grid ---- */
 export const projects = [
   {
     figure: { key: "khidmaty", color: "#a78bfa", alt: "A complaint routed: three chips lighting up with its category, priority and responsible body." },
