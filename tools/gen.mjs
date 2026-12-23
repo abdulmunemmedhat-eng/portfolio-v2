@@ -189,7 +189,7 @@ const newWorkCards = newWork
     (p) => `        <li class="card card--new reveal">
           <div class="shot" style="--viz: ${attr(p.visual.color)}">
             ${p.visual.key === "ecg"
-              ? `<svg class="xray" data-visual="ecg" role="img" aria-label="${attr(p.visual.alt)}"></svg>`
+              ? `<canvas data-visual="ecg" role="img" aria-label="${attr(p.visual.alt)}"></canvas>`
               : `<canvas data-visual="${attr(p.visual.key)}" role="img" aria-label="${attr(p.visual.alt)}"></canvas>`}
           </div>
           <div class="new-body">

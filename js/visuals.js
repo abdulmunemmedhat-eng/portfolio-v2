@@ -51,186 +51,6 @@ function label(ctx, text, x, y, o = {}) {
 }
 
 /* ==========================================================================
-   The chest as an X-ray: a translucent cyan torso, ribs, spine and clavicles
-   drawn as light lines, and a heart inside that glows red-orange and beats on
-   the same phase as the trace below it. Everything here is drawn, not loaded.
-   ========================================================================== */
-function xrayTorso(ctx, W, H, cx, cy, s, p, t) {
-  const X = (u) => cx + u * s;
-  const Y = (v) => cy + v * s;
-  const P = (n) => n * s;
-  const CY = "#67e8f9";
-  const beat = heartScale(p);
-
-  ctx.save();
-
-  /* ---- the body: a soft cyan volume, brightest at the edges ---- */
-  const body = new Path2D();
-  body.moveTo(X(-0.17), Y(-1.20));          // neck, left
-  body.bezierCurveTo(X(-0.18), Y(-0.92), X(-0.26), Y(-0.74), X(-0.44), Y(-0.64));
-  body.bezierCurveTo(X(-0.74), Y(-0.50), X(-0.84), Y(-0.30), X(-0.80), Y(-0.02));
-  body.bezierCurveTo(X(-0.76), Y(0.34), X(-0.70), Y(0.92), X(-0.68), Y(1.80));
-  body.lineTo(X(0.68), Y(1.80));
-  body.bezierCurveTo(X(0.70), Y(0.92), X(0.76), Y(0.34), X(0.80), Y(-0.02));
-  body.bezierCurveTo(X(0.84), Y(-0.30), X(0.74), Y(-0.50), X(0.44), Y(-0.64));
-  body.bezierCurveTo(X(0.26), Y(-0.74), X(0.18), Y(-0.92), X(0.17), Y(-1.20));
-  body.closePath();
-
-  const fill = ctx.createLinearGradient(0, Y(-1.2), 0, Y(1.1));
-  fill.addColorStop(0, "rgba(103,232,249,0.13)");
-  fill.addColorStop(0.45, "rgba(103,232,249,0.07)");
-  fill.addColorStop(1, "rgba(103,232,249,0.03)");
-  ctx.fillStyle = fill;
-  ctx.fill(body);
-
-  ctx.save();
-  ctx.shadowColor = "rgba(103,232,249,0.55)";
-  ctx.shadowBlur = 10;
-  ctx.strokeStyle = "rgba(150,240,255,0.55)";
-  ctx.lineWidth = 1.1;
-  ctx.stroke(body);
-  ctx.restore();
-
-  /* the chest dissolves into the card toward the bottom */
-  const fade = ctx.createLinearGradient(0, Y(0.30), 0, Y(1.05));
-  fade.addColorStop(0, "rgba(8,11,18,0)");
-  fade.addColorStop(1, "rgba(8,11,18,0.92)");
-  ctx.fillStyle = fade;
-  ctx.fillRect(0, Y(0.30), W, Math.max(0, H - Y(0.30)));
-
-  /* ---- the spine, behind everything else ---- */
-  ctx.save();
-  ctx.fillStyle = "rgba(140,235,252,0.20)";
-  for (let i = 0; i < 15; i += 1) {
-    const v = -0.62 + i * 0.115;
-    const w = P(0.085 - i * 0.001);
-    rr(ctx, X(-0.045), Y(v), w, P(0.055), P(0.012));
-    ctx.fill();
-  }
-  ctx.restore();
-
-  /* ---- the ribs: each one leaves the spine, swings out and comes forward ---- */
-  ctx.save();
-  ctx.lineCap = "round";
-  const RIBS = [
-    [-0.44, 0.52, 0.13],
-    [-0.31, 0.58, 0.13],
-    [-0.18, 0.60, 0.12],
-    [-0.05, 0.60, 0.12],
-    [0.08, 0.58, 0.11],
-    [0.21, 0.53, 0.10],
-    [0.34, 0.46, 0.09],
-  ];
-  RIBS.forEach(([v0, wide, drop], i) => {
-    const alpha = 0.46 - i * 0.030;
-    ctx.strokeStyle = rgba(CY, alpha);
-    ctx.lineWidth = P(0.013);
-    ctx.shadowColor = "rgba(103,232,249,0.45)";
-    ctx.shadowBlur = 5;
-    [-1, 1].forEach((side) => {
-      ctx.beginPath();
-      ctx.moveTo(X(side * 0.035), Y(v0));
-      ctx.bezierCurveTo(
-        X(side * wide * 0.75), Y(v0 - 0.06),
-        X(side * wide), Y(v0 + 0.10),
-        X(side * wide * 0.82), Y(v0 + drop * 1.5)
-      );
-      ctx.bezierCurveTo(
-        X(side * wide * 0.66), Y(v0 + drop * 3.2),
-        X(side * wide * 0.34), Y(v0 + drop * 3.9),
-        X(side * 0.16), Y(v0 + drop * 4.1)
-      );
-      ctx.stroke();
-    });
-  });
-  ctx.restore();
-
-  /* ---- sternum and clavicles ---- */
-  ctx.save();
-  ctx.shadowColor = "rgba(103,232,249,0.5)";
-  ctx.shadowBlur = 6;
-  ctx.strokeStyle = "rgba(160,242,255,0.50)";
-  ctx.lineWidth = P(0.035);
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(X(0), Y(-0.52));
-  ctx.lineTo(X(0), Y(0.42));
-  ctx.stroke();
-  ctx.lineWidth = P(0.018);
-  [-1, 1].forEach((side) => {
-    ctx.beginPath();
-    ctx.moveTo(X(side * 0.03), Y(-0.50));
-    ctx.bezierCurveTo(X(side * 0.24), Y(-0.56), X(side * 0.44), Y(-0.55), X(side * 0.56), Y(-0.46));
-    ctx.stroke();
-  });
-  ctx.restore();
-
-  /* ---- the heart: a glowing mass in the middle of the chest ---- */
-  const hx = X(-0.08);
-  const hy = Y(-0.02);
-  const hr = P(0.255) * beat;
-
-  const bloom = ctx.createRadialGradient(hx, hy, 0, hx, hy, hr * 2.6);
-  bloom.addColorStop(0, "rgba(255,120,70,0.42)");
-  bloom.addColorStop(0.45, "rgba(230,60,50,0.20)");
-  bloom.addColorStop(1, "rgba(200,30,40,0)");
-  ctx.fillStyle = bloom;
-  ctx.fillRect(hx - hr * 2.6, hy - hr * 2.6, hr * 5.2, hr * 5.2);
-
-  ctx.save();
-  ctx.translate(hx, hy);
-  ctx.rotate(-0.18);
-  ctx.shadowColor = "rgba(255,90,60,0.85)";
-  ctx.shadowBlur = 26;
-  const core = ctx.createRadialGradient(-hr * 0.2, -hr * 0.25, hr * 0.05, 0, 0, hr);
-  core.addColorStop(0, "#ffe6c8");
-  core.addColorStop(0.32, "#ff8a5c");
-  core.addColorStop(0.72, "#e02a2a");
-  core.addColorStop(1, "rgba(150,10,25,0.15)");
-  ctx.fillStyle = core;
-  // a heart-shaped mass, wider at the top, tapering to the apex
-  ctx.beginPath();
-  ctx.moveTo(0, hr * 1.02);
-  ctx.bezierCurveTo(-hr * 1.05, hr * 0.10, -hr * 0.92, -hr * 0.92, -hr * 0.26, -hr * 0.62);
-  ctx.bezierCurveTo(-hr * 0.10, -hr * 0.54, -hr * 0.02, -hr * 0.46, 0, -hr * 0.38);
-  ctx.bezierCurveTo(hr * 0.02, -hr * 0.46, hr * 0.10, -hr * 0.54, hr * 0.26, -hr * 0.62);
-  ctx.bezierCurveTo(hr * 0.92, -hr * 0.92, hr * 1.05, hr * 0.10, 0, hr * 1.02);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  /* a darker seam between the ventricles and a short aorta above */
-  ctx.save();
-  ctx.strokeStyle = "rgba(120,10,20,0.55)";
-  ctx.lineWidth = P(0.012);
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(hx + hr * 0.02, hy - hr * 0.42);
-  ctx.bezierCurveTo(hx + hr * 0.06, hy - hr * 0.05, hx + hr * 0.04, hy + hr * 0.40, hx + hr * 0.02, hy + hr * 0.80);
-  ctx.stroke();
-  ctx.strokeStyle = "rgba(255,150,110,0.55)";
-  ctx.lineWidth = P(0.030);
-  ctx.beginPath();
-  ctx.moveTo(hx - hr * 0.02, hy - hr * 0.30);
-  ctx.bezierCurveTo(hx - hr * 0.10, hy - hr * 0.55, hx + hr * 0.10, hy - hr * 0.70, hx + hr * 0.16, hy - hr * 0.52);
-  ctx.stroke();
-  ctx.restore();
-
-  /* a bright filament inside, so it reads as tissue and not a sticker */
-  ctx.save();
-  ctx.globalAlpha = 0.5 + 0.25 * (beat - 1) * 9;
-  ctx.strokeStyle = "rgba(255,220,180,0.85)";
-  ctx.lineWidth = P(0.012);
-  ctx.beginPath();
-  ctx.moveTo(hx - hr * 0.10, hy - hr * 0.30);
-  ctx.bezierCurveTo(hx - hr * 0.34, hy - hr * 0.05, hx - hr * 0.20, hy + hr * 0.35, hx - hr * 0.02, hy + hr * 0.62);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.restore();
-}
-
-/* ==========================================================================
    ECG — a heart that beats, an ECG trace that scrolls, one beat per R peak.
    ========================================================================== */
 
@@ -303,9 +123,9 @@ function heartAnatomy(ctx, cx, cy, s, rot) {
     ctx.restore();
   };
 
-  const AORTA = { body: '#8c1726', lit: '#a92c37', spec: 'rgba(240,152,142,.34)' };
+  const AORTA = { body: '#7d1522', lit: '#9d2733', spec: 'rgba(248,166,156,.34)' };
   const VEIN  = { body: '#60101e', lit: '#7c1f2b', spec: 'rgba(214,126,126,.18)' };
-  const PULM  = { body: '#931a2c', lit: '#b0323e', spec: 'rgba(240,152,142,.30)' };
+  const PULM  = { body: '#86182a', lit: '#a8313d', spec: 'rgba(248,166,156,.30)' };
 
   const bez = (p0, c1, c2, p1) => () => {
     ctx.moveTo(X(p0[0]), Y(p0[1]));
@@ -337,8 +157,8 @@ function heartAnatomy(ctx, cx, cy, s, rot) {
   body.addColorStop(0.00, '#c0444c');
   body.addColorStop(0.22, '#a52a37');
   body.addColorStop(0.55, '#861a28');
-  body.addColorStop(0.82, '#6a1120');
-  body.addColorStop(1.00, '#4a0a15');
+  body.addColorStop(0.82, '#5e0f1d');
+  body.addColorStop(1.00, '#360710');
   ctx.fillStyle = body;
   ctx.fill(muscle);
 
@@ -347,7 +167,7 @@ function heartAnatomy(ctx, cx, cy, s, rot) {
 
   // light from the upper left
   const key = ctx.createRadialGradient(X(-0.40), Y(-0.20), P(0.02), X(-0.30), Y(0.18), P(1.0));
-  key.addColorStop(0, 'rgba(255,186,172,.38)');
+  key.addColorStop(0, 'rgba(255,196,182,.46)');
   key.addColorStop(0.40, 'rgba(214,104,104,.10)');
   key.addColorStop(1, 'rgba(50,0,10,0)');
   ctx.fillStyle = key;
@@ -355,8 +175,9 @@ function heartAnatomy(ctx, cx, cy, s, rot) {
 
   // shadow cast by the great vessels across the base
   const cast = ctx.createLinearGradient(0, Y(-0.48), 0, Y(0.12));
-  cast.addColorStop(0, 'rgba(40,0,10,.58)');
-  cast.addColorStop(0.6, 'rgba(40,0,10,.18)');
+  cast.addColorStop(0, 'rgba(40,0,10,0)');
+  cast.addColorStop(0.28, 'rgba(40,0,10,.46)');
+  cast.addColorStop(0.68, 'rgba(40,0,10,.16)');
   cast.addColorStop(1, 'rgba(40,0,10,0)');
   ctx.fillStyle = cast;
   ctx.fillRect(X(-1.4), Y(-0.50), P(2.8), P(0.66));
@@ -367,6 +188,27 @@ function heartAnatomy(ctx, cx, cy, s, rot) {
   inner.addColorStop(0.72, 'rgba(30,0,10,.28)');
   inner.addColorStop(1, 'rgba(24,0,8,.72)');
   ctx.fillStyle = inner;
+  ctx.fillRect(X(-1.4), Y(-1.4), P(2.8), P(2.8));
+
+  // ---------- wet specular highlights ----------
+  const spec = (hx, hy, r, a) => {
+    const g = ctx.createRadialGradient(X(hx), Y(hy), 0, X(hx), Y(hy), P(r));
+    g.addColorStop(0, 'rgba(255,246,242,' + a + ')');
+    g.addColorStop(0.42, 'rgba(255,206,196,' + a * 0.42 + ')');
+    g.addColorStop(1, 'rgba(255,190,180,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(X(hx - r), Y(hy - r), P(r * 2), P(r * 2));
+  };
+  spec(-0.36, -0.16, 0.26, 0.34);
+  spec(-0.14, -0.34, 0.13, 0.30);
+  spec(0.30, 0.42, 0.16, 0.13);
+
+  // ---------- warm light from inside the muscle ----------
+  const innerGlow = ctx.createRadialGradient(X(0.06), Y(0.26), P(0.04), X(0.06), Y(0.26), P(0.92));
+  innerGlow.addColorStop(0, 'rgba(255,96,84,.16)');
+  innerGlow.addColorStop(0.55, 'rgba(230,60,64,.06)');
+  innerGlow.addColorStop(1, 'rgba(200,30,50,0)');
+  ctx.fillStyle = innerGlow;
   ctx.fillRect(X(-1.4), Y(-1.4), P(2.8), P(2.8));
 
   // ---------- sulci ----------
@@ -490,8 +332,8 @@ const ecg = {
     ctx.fillStyle = "#080b12";
     ctx.fillRect(0, 0, W, H);
 
-    const halo = ctx.createRadialGradient(W * 0.24, H * 0.46, 0, W * 0.24, H * 0.46, W * 0.58);
-    halo.addColorStop(0, rgba(C.color, 0.10));
+    const halo = ctx.createRadialGradient(W * 0.24, H * 0.42, 0, W * 0.24, H * 0.42, W * 0.62);
+    halo.addColorStop(0, rgba(C.color, 0.17));
     halo.addColorStop(1, rgba(C.color, 0));
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
@@ -513,40 +355,75 @@ const ecg = {
 
     const period = 60 / 72;
     const p = (t / period) % 1;
-    const baseY = H * 0.80;
-    const amp = H * 0.19;
+    const baseY = H * 0.63;
+    const amp = H * 0.24;
 
-    /* the chest as an X-ray, with the heart glowing inside it */
-    const s = Math.min(W, H) * 0.44;
-    xrayTorso(ctx, W, H, W * 0.36, H * 0.40, s, p, t);
+    /* the trace: a monitor sweep. The pen runs left to right and draws the
+       waveform behind it; the pass before it stays on screen, dimmed, so the
+       line never blinks. Two beats fit the card, so the wrap is seamless. */
+    const SWEEP = 2;                       // beats across the card
+    const prog = (t / (period * SWEEP)) % 1;
+    const penX = prog * W;
+    const cycles = 2;
+    const val = (x) => ecgValue((((x / W) * cycles) % 1 + 1) % 1);
 
-    /* the trace: the pattern slides right to left, like a monitor */
-    const pxPerBeat = W * 0.46;
+    const stroke = (from, to, width, color, glow) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineJoin = "round";
+      if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 12; }
+      ctx.beginPath();
+      for (let x = from; x <= to; x += 2) {
+        const y = baseY - val(x) * amp;
+        if (x === from) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      const yEnd = baseY - val(to) * amp;
+      ctx.lineTo(to, yEnd);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    /* the previous pass, still on the glass */
+    stroke(penX, W, 2, "rgba(103,232,249,0.30)", null);
+    /* the pass being written now */
+    if (penX > 0) stroke(0, penX, 2.2, "#67e8f9", "rgba(103,232,249,0.75)");
+
+    /* the pen: a soft scan band and a hot dot on the line */
+    const band = ctx.createLinearGradient(penX - W * 0.07, 0, penX + 1, 0);
+    band.addColorStop(0, "rgba(103,232,249,0)");
+    band.addColorStop(1, "rgba(103,232,249,0.13)");
+    ctx.fillStyle = band;
+    ctx.fillRect(penX - W * 0.07, 0, W * 0.07 + 1, H);
+
+    const penY = baseY - val(penX) * amp;
     ctx.save();
-    ctx.strokeStyle = "#67e8f9";
-    ctx.lineWidth = 2;
-    ctx.lineJoin = "round";
-    ctx.shadowColor = "rgba(103,232,249,0.7)";
-    ctx.shadowBlur = 12;
+    ctx.fillStyle = "#f2ffff";
+    ctx.shadowColor = "rgba(103,232,249,0.95)";
+    ctx.shadowBlur = 18;
     ctx.beginPath();
-    for (let x = 0; x <= W; x += 2) {
-      const q = ((((x / pxPerBeat) + t / period) % 1) + 1) % 1;
-      const y = baseY - ecgValue(q) * amp;
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
+    ctx.arc(penX, penY, 3, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 
-    /* the writing head at the right edge */
-    const headY = baseY - ecgValue((((W / pxPerBeat) + t / period) % 1)) * amp;
-    ctx.fillStyle = "#e6feff";
-    ctx.shadowColor = "rgba(103,232,249,0.95)";
-    ctx.shadowBlur = 16 + 14 * Math.exp(-Math.pow((p - 0.3) / 0.05, 2));
-    ctx.beginPath();
-    ctx.arc(W - 3, headY, 2.4 + 1.6 * Math.exp(-Math.pow((p - 0.3) / 0.04, 2)), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    /* the heart: anatomical, beating on the same phase as the trace */
+    const s = Math.min(W, H) * 0.265 * heartScale(p);
+    const cx = W * 0.235;
+    const cy = H * 0.50;
+    const rot = Math.sin(t * 0.5) * 0.10;
+
+    /* a short ripple that leaves the heart on each contraction */
+    const ripple = seg(p, 0.29, 0.55);
+    if (ripple > 0 && ripple < 1) {
+      ctx.strokeStyle = rgba(C.color, 0.20 * (1 - ripple));
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * (1.05 + 0.55 * ease(ripple)), -0.6, Math.PI * 1.35);
+      ctx.stroke();
+    }
+
+    heartAnatomy(ctx, cx, cy, s, rot);
 
     /* labels */
     label(ctx, "LEAD II · 72 BPM", 14, 20, { size: 10, color: "rgba(238,243,249,0.8)" });
@@ -755,7 +632,6 @@ export function mountVisuals() {
   };
 
   nodes.forEach((canvas) => {
-    if (!(canvas instanceof HTMLCanvasElement)) return;
     const scene = scenes[canvas.dataset.visual];
     if (!scene) return;
     const item = {
@@ -773,9 +649,8 @@ export function mountVisuals() {
     const size = () => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const raw = window.devicePixelRatio || 1;
       const floor = window.innerWidth < 700 ? 3 : 2;
-      const dpr = Math.max(floor, Math.min(raw, 3));
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, floor), 3);
       item.dpr = dpr;
       item.w = rect.width;
       item.h = rect.height;

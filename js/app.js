@@ -6,7 +6,6 @@
 import { projects, traceLabels } from "./data.js";
 import { createFlow } from "./flow.js";
 import { createScore } from "./score.js";
-import { mountXray } from "./xray.js";
 import { mountVisuals } from "./visuals.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -280,7 +279,6 @@ buildDemo();
 /* ---------------- the new project cards' animated graphics ---------------- */
 
 mountVisuals();
-mountXray(document.querySelector('svg[data-visual="ecg"]'));
 
 /* ---------------- systems filter ---------------- */
 
