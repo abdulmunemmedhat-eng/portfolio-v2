@@ -501,7 +501,7 @@ ${activityItems}
       <div class="block" id="new-work">
         <div class="block-head">
           <h3 class="block-title">New work</h3>
-          <p class="block-note">Both added in December 2026. The nine systems below are unchanged.</p>
+          <p class="block-note">Both belong to the same body of work. The nine systems below are unchanged.</p>
         </div>
         <ul class="new-work">
 ${newWorkCards}
