@@ -595,4 +595,109 @@ const imgcls = {
   },
 };
 
-export const cardScenes = { plate, invoice, khidmaty, triageos, rag, shm, spam, eda, imgcls };
+/* --------------------------------------------------------------- ocrheat */
+const OCR_WORDS = [
+  "تقرير", "عن", "أداء", "النموذج", "على", "صفحات", "مطبوعة", "بالعربية",
+  "قياس", "دقة", "التعرف", "الكلمات", "مراجعة", "الأخطاء", "تحسين", "النتائج",
+  "ثمانية", "صفحات", "تجريبية", "طريقة", "واضحة", "للقراءة", "تحليل", "البيانات",
+  "نسبة", "الخطأ", "بعد", "المراجعة", "قبل", "التحسين", "مقارنة", "عشوائية",
+  "مقياس", "الثقة", "لكل", "كلمة", "موضع", "يستحق", "النظر",
+];
+
+const hash01 = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+const inkFor = (c) => (c >= 82 ? "#15803d" : c >= 68 ? "#b45309" : "#b91c1c");
+
+const ocrheat = {
+  color: "#2dd4bf",
+  draw(ctx, W, H, t, C) {
+    frame(ctx, W, H, C.color);
+
+    const px = W * 0.09, py = H * 0.15, pw = W * 0.82, ph = H * 0.70;
+
+    /* the flag threshold sweeps from 45 to 90 and back */
+    const cycle = mod(t, 11) / 11;
+    const tri = cycle < 0.5 ? cycle * 2 : 2 - cycle * 2;
+    const tau = 45 + tri * 45;
+
+    /* the page */
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.6)";
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 8;
+    rr(ctx, px, py, pw, ph, 3);
+    ctx.fillStyle = "#eef2f8";
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    rr(ctx, px, py, pw, ph, 3);
+    ctx.clip();
+
+    const fs = Math.max(7, Math.round(ph * 0.066));
+    const lh = fs * 1.6;
+    const R = px + pw * 0.95, L = px + pw * 0.05;
+    const top = py + ph * 0.16;
+    const maxLines = Math.max(3, Math.floor((py + ph * 0.94 - top) / lh));
+
+    let line = 0, x = R, y = top, wi = 0;
+    while (line < maxLines && wi < 260) {
+      const word = OCR_WORDS[Math.floor(hash01(wi * 3.7 + 5.1) * OCR_WORDS.length)];
+      const r = hash01(wi * 7.3 + 1.7);
+      const conf = r < 0.93 ? 84 + hash01(wi * 3.1 + 9.4) * 16 : 46 + hash01(wi * 5.7 + 2.2) * 38;
+      ctx.font = `400 ${fs}px "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", "Geeza Pro", system-ui, sans-serif`;
+      const w = ctx.measureText(word).width;
+      if (x - w < L) { line += 1; x = R; y += lh; if (line >= maxLines) break; }
+
+      const flagged = conf < tau;
+      ctx.save();
+      ctx.direction = "rtl";
+      ctx.textAlign = "right";
+      if (flagged) {
+        ctx.fillStyle = "rgba(225,29,72,0.13)";
+        ctx.fillRect(x - w - 1.5, y - fs * 0.84, w + 3, fs * 1.14);
+        ctx.strokeStyle = "rgba(225,29,72,0.5)";
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(x - w - 1.5, y - fs * 0.84, w + 3, fs * 1.14);
+      }
+      ctx.fillStyle = inkFor(conf);
+      ctx.fillText(word, x, y);
+      ctx.restore();
+
+      x -= w + fs * 0.55;
+      wi += 1;
+    }
+
+    /* the sweep, sitting where the threshold sits */
+    const sx = px + pw * ((tau - 45) / 45);
+    const band = ctx.createLinearGradient(sx - pw * 0.07, 0, sx + 1, 0);
+    band.addColorStop(0, rgba(C.color, 0));
+    band.addColorStop(1, rgba(C.color, 0.17));
+    ctx.fillStyle = band;
+    ctx.fillRect(sx - pw * 0.07, py, pw * 0.07 + 1, ph);
+    ctx.fillStyle = rgba(C.color, 0.6);
+    ctx.fillRect(sx, py, 1, ph);
+
+    ctx.restore();
+
+    /* readouts */
+    label(ctx, "CONFIDENCE PER WORD", 14, 20, { size: 9, color: "rgba(238,243,249,0.82)" });
+    label(ctx, "THRESHOLD " + Math.round(tau), W - 14, 20, {
+      size: 9,
+      align: "right",
+      color: rgba(C.color, 0.95),
+    });
+    label(ctx, "WER 1.81% → 0.63%", 14, H - 12, { size: 9, color: "rgba(238,243,249,0.8)" });
+    label(ctx, "6.4% FLAGGED AT 80", W - 14, H - 12, {
+      size: 9,
+      align: "right",
+      color: "rgba(148,163,184,0.85)",
+    });
+  },
+};
+
+export const cardScenes = { plate, invoice, khidmaty, triageos, rag, shm, spam, eda, imgcls, ocrheat };
+

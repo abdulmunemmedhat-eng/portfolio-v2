@@ -25,6 +25,7 @@ import {
   activities,
   projects,
   newWork,
+  measured,
   categories,
 } from "../js/data.js";
 
@@ -230,6 +231,35 @@ const newWorkCards = newWork
   )
   .join("\n");
 
+const measuredCards = measured
+  .map(
+    (p) => `        <li class="card card--new reveal">
+          <div class="shot" style="--viz: ${attr(p.visual.color)}">
+            <canvas data-visual="${attr(p.visual.key)}" role="img" aria-label="${attr(p.visual.alt)}"></canvas>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">${esc(p.category)}</span><span class="card-sub">${esc(
+      p.subtitle
+    )}</span></div>
+            <h4>${esc(p.title)}</h4>
+            <p class="meta">${esc(p.meta)}</p>
+            <ul class="points">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+            <ul class="chips tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+            <div class="card-foot">
+              ${p.links
+                .map(
+                  (l) =>
+                    `<a class="ext" href="${attr(l.url)}" target="_blank" rel="noopener">${esc(
+                      l.label
+                    )}</a>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </li>`
+  )
+  .join("\n");
+
 const year = new Date().getFullYear();
 
 /* ---------- the page ---------- */
@@ -327,7 +357,7 @@ ${rail}
               Download CV
             </a>
             <a class="btn" href="mailto:${attr(site.email)}">Email me</a>
-            <a class="btn" href="#new-work">See all eleven projects</a>
+            <a class="btn" href="#new-work">See all twelve projects</a>
           </div>
           <p class="hero-facts">
             <span><span class="k">Mail</span><a href="mailto:${attr(site.email)}">${esc(
@@ -462,6 +492,16 @@ ${metricItems}
         </div>
       </div>
 
+      <div class="block" id="measured">
+        <div class="block-head">
+          <h3 class="block-title">Measured, not demoed</h3>
+          <p class="block-note">An OCR study that reports its interval, its limits, and the two of its own numbers it had to correct.</p>
+        </div>
+        <ul class="new-work new-work--single">
+${measuredCards}
+        </ul>
+      </div>
+
       <div class="block">
         <div class="two-col">
           <div>
@@ -511,7 +551,7 @@ ${newWorkCards}
       <div class="block" id="systems">
         <div class="filters" id="filters" role="group" aria-label="Filter systems by area">
 ${filterButtons}
-          <span class="count" id="filter-count" aria-live="polite">${projects.length} of ${projects.length + newWork.length} shown</span>
+          <span class="count" id="filter-count" aria-live="polite">${projects.length} of ${projects.length + newWork.length + measured.length} shown</span>
         </div>
         <ul class="systems">
 ${projectCards}
@@ -555,7 +595,7 @@ ${projectCards}
 
 <noscript>
   <p class="noscript">
-    Everything on this page is readable without JavaScript: the five stages, all eleven projects, the numbers and
+    Everything on this page is readable without JavaScript: the five stages, all twelve projects, the numbers and
     the links. Scripting adds the live background, the generated sound and the per-project pipeline view.
   </p>
 </noscript>

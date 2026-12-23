@@ -93,7 +93,7 @@
               Download CV
             </a>
             <a class="btn" href="mailto:abdelmonem9000@gmail.com">Email me</a>
-            <a class="btn" href="#new-work">See all eleven projects</a>
+            <a class="btn" href="#new-work">See all twelve projects</a>
           </div>
           <p class="hero-facts">
             <span><span class="k">Mail</span><a href="mailto:abdelmonem9000@gmail.com">abdelmonem9000@gmail.com</a></span>
@@ -304,6 +304,30 @@
         </div>
       </div>
 
+      <div class="block" id="measured">
+        <div class="block-head">
+          <h3 class="block-title">Measured, not demoed</h3>
+          <p class="block-note">An OCR study that reports its interval, its limits, and the two of its own numbers it had to correct.</p>
+        </div>
+        <ul class="new-work new-work--single">
+        <li class="card card--new reveal">
+          <div class="shot" style="--viz: #2dd4bf">
+            <canvas data-visual="ocrheat" role="img" aria-label="An Arabic page with every word coloured by OCR confidence, green through amber to red, while the flag threshold sweeps across the page and the red set grows and shrinks."></canvas>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">Evaluation</span><span class="card-sub">Where the OCR errors actually are, measured instead of assumed</span></div>
+            <h4>Arabic OCR Confidence Heatmap</h4>
+            <p class="meta">6.4% of words flagged at threshold 80 · 54–89% of boxed errors caught · WER 1.81% → 0.63%</p>
+            <ul class="points"><li>Flagging 6.4% of the words at confidence 80 catches 54% to 89% of the errors that have a box, on 8 held-out pages, as a 95% interval. A word Tesseract misses outright gets no box and no colour, so that ceiling is stated rather than hidden.</li><li>Reviewing only the flagged words takes the word error rate from 1.81% to 0.63%; spending the same effort on random words leaves it at 1.69%. The after-review figures assume a perfect reviewer who fixes every flagged word and breaks nothing.</li><li>Two of the study&#39;s own numbers were wrong and were caught: a capture simulation that darkened the right edge, where Arabic lines start, made about half the errors look missed, and the first bootstrap resampled page images independently, which made every interval too narrow. Both are fixed, and the fix is in the result above.</li></ul>
+            <ul class="chips tags"><li>Tesseract</li><li>Arabic OCR</li><li>bootstrap</li><li>calibration</li><li>Python</li></ul>
+            <div class="card-foot">
+              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/arabic-ocr-heatmap" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+
       <div class="block">
         <div class="two-col">
           <div>
@@ -388,7 +412,7 @@
     <div class="stage-inner wrap">
       <p class="stage-tag"><span class="idx">05</span>Deploy<span class="hint">the response</span></p>
       <h2 class="headline" id="stage-deploy">Shipped, linked, running.</h2>
-      <p class="lede">Eleven projects, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.</p>
+      <p class="lede">Twelve projects, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.</p>
 
       <div class="block" id="new-work">
         <div class="block-head">
@@ -437,7 +461,7 @@
           <button type="button" data-cat="CV" aria-pressed="false">CV</button>
           <button type="button" data-cat="ML" aria-pressed="false">ML</button>
           <button type="button" data-cat="Systems" aria-pressed="false">Systems</button>
-          <span class="count" id="filter-count" aria-live="polite">9 of 11 shown</span>
+          <span class="count" id="filter-count" aria-live="polite">9 of 12 shown</span>
         </div>
         <ul class="systems">
         <li class="card reveal" data-category="NLP">
@@ -588,7 +612,7 @@
 
 <noscript>
   <p class="noscript">
-    Everything on this page is readable without JavaScript: the five stages, all eleven projects, the numbers and
+    Everything on this page is readable without JavaScript: the five stages, all twelve projects, the numbers and
     the links. Scripting adds the live background, the generated sound and the per-project pipeline view.
   </p>
 </noscript>
