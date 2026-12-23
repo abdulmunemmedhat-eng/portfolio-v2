@@ -7,6 +7,13 @@
    With prefers-reduced-motion each scene paints a single frame and stops.
    ========================================================================== */
 
+/* The anatomical heart is Patrick J. Lynch's "Heart anterior exterior view",
+   Wikimedia Commons, CC BY 2.5 (attribution only). Masked to a soft vignette
+   and animated here in code: it beats on the ECG phase and turns slowly. */
+const heartImg = new Image();
+heartImg.decoding = "async";
+heartImg.src = "assets/heart-anterior.webp";
+
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
 const ARABIC = '"Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", "Geeza Pro", system-ui, sans-serif';
 
@@ -380,7 +387,26 @@ const ecg = {
       ctx.stroke();
     }
 
-    heartAnatomy(ctx, cx, cy, s, rot);
+    /* a glow that swells with the beat, behind the organ */
+    const g2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 1.35);
+    g2.addColorStop(0, rgba(C.color, 0.16 + 0.10 * (heartScale(p) - 1) * 8));
+    g2.addColorStop(1, rgba(C.color, 0));
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, s * 1.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (heartImg.complete && heartImg.naturalWidth) {
+      const hw = s * 1.34;
+      const hh = hw * (819 / 700);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.shadowColor = "rgba(251,113,133,0.30)";
+      ctx.shadowBlur = 24;
+      ctx.drawImage(heartImg, -hw / 2, -hh / 2, hw, hh);
+      ctx.restore();
+    }
 
     /* labels */
     label(ctx, "LEAD II · 72 BPM", 14, 20, { size: 10, color: "rgba(238,243,249,0.8)" });
