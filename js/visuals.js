@@ -615,7 +615,9 @@ const ats = {
   },
 };
 
-const scenes = { ecg, ats };
+import { cardScenes } from "./cards.js";
+
+const scenes = { ecg, ats, ...cardScenes };
 
 /* ==========================================================================
    driver

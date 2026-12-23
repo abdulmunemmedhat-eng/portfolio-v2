@@ -159,6 +159,9 @@ const filterButtons = categories
 const projectCards = projects
   .map(
     (p) => `        <li class="card reveal" data-category="${esc(p.category)}">
+          ${p.figure ? `<div class="strip" style="--viz: ${attr(p.figure.color)}"><canvas data-visual="${attr(
+      p.figure.key
+    )}" role="img" aria-label="${attr(p.figure.alt)}"></canvas></div>` : ""}
           <div class="card-top"><span class="cat">${esc(p.category)}</span><span class="card-sub">${esc(
       p.subtitle
     )}</span></div>

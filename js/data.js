@@ -275,6 +275,7 @@ export const activities = [
 /* ---- 05 Deploy: the nine systems ---- */
 export const projects = [
   {
+    figure: { key: "khidmaty", color: "#a78bfa", alt: "A complaint routed: three chips lighting up with its category, priority and responsible body." },
     slug: "khidmaty",
     title: "Khidmaty: Arabic Complaint Classification",
     category: "NLP",
@@ -300,6 +301,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "triageos", color: "#fb923c", alt: "A parcel read by vision and OCR while its priority climbs to CRITICAL." },
     slug: "triageos",
     title: "TriageOS: Package Complaint Triage",
     category: "NLP",
@@ -324,6 +326,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "rag", color: "#38bdf8", alt: "A query pulling four chunks in, with the citation locking onto section 3, page 12." },
     slug: "mlops-rag",
     title: "MLOps MENA RAG Assistant",
     category: "RAG",
@@ -352,6 +355,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "plate", color: "#34d399", alt: "A number plate detected and read character by character." },
     slug: "plate-reader",
     title: "Egyptian License Plate Reader",
     category: "CV",
@@ -373,6 +377,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "invoice", color: "#fbbf24", alt: "A receipt scanned line by line, each field landing in the JSON beside it." },
     slug: "invoice-extractor",
     title: "Arabic Invoice Extractor",
     category: "CV",
@@ -393,6 +398,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "shm", color: "#94a3b8", alt: "Two processes exchanging packets through a ring of shared-memory slots." },
     slug: "shared-memory-chat",
     title: "Chat System over Shared Memory",
     category: "Systems",
@@ -413,6 +419,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "spam", color: "#f472b6", alt: "Messages rising into a filter: spam bounces off, ham passes through." },
     slug: "sms-spam",
     title: "SMS Spam Classification",
     category: "NLP",
@@ -433,6 +440,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "eda", color: "#4ade80", alt: "A scatter of a million records arriving, with the fitted trend drawn over it." },
     slug: "fatigue-eda",
     title: "Physical Fatigue Data Analysis",
     category: "ML",
@@ -452,6 +460,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "imgcls", color: "#818cf8", alt: "A forward pass running through three layers, the class bars filling behind it." },
     slug: "image-classification",
     title: "Image Classification Pipeline",
     category: "CV",
