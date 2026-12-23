@@ -1821,12 +1821,6 @@ html:not(.js) .card .strip { display: none; }
 
 html:not(.js) .card--new .shot { display: none; }
 
-.new-work--single {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 664px;
-  margin-inline: auto;
-}
-
 @media (max-width: 760px) {
   .new-work {
     grid-template-columns: 1fr;

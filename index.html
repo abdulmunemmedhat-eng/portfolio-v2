@@ -304,30 +304,6 @@
         </div>
       </div>
 
-      <div class="block" id="measured">
-        <div class="block-head">
-          <h3 class="block-title">Measured, not demoed</h3>
-          <p class="block-note">An OCR study that reports its interval, its limits, and the two of its own numbers it had to correct.</p>
-        </div>
-        <ul class="new-work new-work--single">
-        <li class="card card--new reveal">
-          <div class="shot" style="--viz: #2dd4bf">
-            <canvas data-visual="ocrheat" role="img" aria-label="An Arabic page with every word coloured by OCR confidence, green through amber to red, while the flag threshold sweeps across the page and the red set grows and shrinks."></canvas>
-          </div>
-          <div class="new-body">
-            <div class="card-top"><span class="cat">Evaluation</span><span class="card-sub">Where the OCR errors actually are, measured instead of assumed</span></div>
-            <h4>Arabic OCR Confidence Heatmap</h4>
-            <p class="meta">6.4% of words flagged at threshold 80 · 54–89% of boxed errors caught · WER 1.81% → 0.63%</p>
-            <ul class="points"><li>Flagging 6.4% of the words at confidence 80 catches 54% to 89% of the errors that have a box, on 8 held-out pages, as a 95% interval. A word Tesseract misses outright gets no box and no colour, so that ceiling is stated rather than hidden.</li><li>Reviewing only the flagged words takes the word error rate from 1.81% to 0.63%; spending the same effort on random words leaves it at 1.69%. The after-review figures assume a perfect reviewer who fixes every flagged word and breaks nothing.</li><li>Two of the study&#39;s own numbers were wrong and were caught: a capture simulation that darkened the right edge, where Arabic lines start, made about half the errors look missed, and the first bootstrap resampled page images independently, which made every interval too narrow. Both are fixed, and the fix is in the result above.</li></ul>
-            <ul class="chips tags"><li>Tesseract</li><li>Arabic OCR</li><li>bootstrap</li><li>calibration</li><li>Python</li></ul>
-            <div class="card-foot">
-              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/arabic-ocr-heatmap" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </li>
-        </ul>
-      </div>
-
       <div class="block">
         <div class="two-col">
           <div>
@@ -417,7 +393,7 @@
       <div class="block" id="new-work">
         <div class="block-head">
           <h3 class="block-title">New work</h3>
-          <p class="block-note">Both belong to the same body of work. The nine systems below are unchanged.</p>
+          <p class="block-note">Both belong to the same body of work. The systems below are unchanged.</p>
         </div>
         <ul class="new-work">
         <li class="card card--new reveal">
@@ -461,7 +437,7 @@
           <button type="button" data-cat="CV" aria-pressed="false">CV</button>
           <button type="button" data-cat="ML" aria-pressed="false">ML</button>
           <button type="button" data-cat="Systems" aria-pressed="false">Systems</button>
-          <span class="count" id="filter-count" aria-live="polite">9 of 12 shown</span>
+          <span class="count" id="filter-count" aria-live="polite">10 of 12 shown</span>
         </div>
         <ul class="systems">
         <li class="card reveal" data-category="NLP">
@@ -522,6 +498,18 @@
           <div class="card-foot">
             <button type="button" data-project="invoice-extractor">Pipeline view</button>
             <a class="ext" href="https://github.com/abdulmunemmedhat-eng/arabic-invoice-extractor" target="_blank" rel="noopener">Code</a>
+          </div>
+        </li>
+        <li class="card reveal" data-category="CV">
+          <div class="strip" style="--viz: #2dd4bf"><canvas data-visual="ocrheat" role="img" aria-label="An Arabic page with every word coloured by OCR confidence, green through amber to red, while the flag threshold sweeps across the page."></canvas></div>
+          <div class="card-top"><span class="cat">CV</span><span class="card-sub">Where the OCR errors actually are, measured instead of assumed</span></div>
+          <h4>Arabic OCR Confidence Heatmap</h4>
+          <p class="meta">6.4% of words flagged at threshold 80 · 54–89% of boxed errors caught · WER 1.81% → 0.63%</p>
+          <ul class="points"><li>Flagging 6.4% of the words at confidence 80 catches 54% to 89% of the errors that have a box, on 8 held-out pages, as a 95% interval. A word Tesseract misses outright gets no box and no colour, so that ceiling is stated rather than hidden.</li><li>Reviewing only the flagged words takes the word error rate from 1.81% to 0.63%; spending the same effort on random words leaves it at 1.69%. The after-review figures assume a perfect reviewer.</li><li>Two of the study&#39;s own numbers were wrong and were caught: a capture simulation that darkened the right edge, where Arabic lines start, and a first bootstrap that resampled pages independently. Both are fixed, and the fix is in the result above.</li></ul>
+          <ul class="chips tags"><li>Tesseract</li><li>Arabic OCR</li><li>bootstrap</li><li>calibration</li><li>Python</li></ul>
+          <div class="card-foot">
+            <button type="button" data-project="arabic-ocr-heatmap">Pipeline view</button>
+            <a class="ext" href="https://github.com/abdulmunemmedhat-eng/arabic-ocr-heatmap" target="_blank" rel="noopener">Code</a>
           </div>
         </li>
         <li class="card reveal" data-category="Systems">

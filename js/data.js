@@ -281,33 +281,7 @@ export const activities = [
   { title: "MLOps MENA hands-on workshop", subtitle: "Participant · Badr University in Assiut", date: "Dec 2026" },
 ];
 
-/* ---- Evaluation: the measurement study, which belongs with the numbers
-   rather than with the demos. ---- */
-export const measured = [
-  {
-    slug: "arabic-ocr-heatmap",
-    title: "Arabic OCR Confidence Heatmap",
-    category: "Evaluation",
-    subtitle: "Where the OCR errors actually are, measured instead of assumed",
-    meta: "6.4% of words flagged at threshold 80 · 54–89% of boxed errors caught · WER 1.81% → 0.63%",
-    bullets: [
-      "Flagging 6.4% of the words at confidence 80 catches 54% to 89% of the errors that have a box, on 8 held-out pages, as a 95% interval. A word Tesseract misses outright gets no box and no colour, so that ceiling is stated rather than hidden.",
-      "Reviewing only the flagged words takes the word error rate from 1.81% to 0.63%; spending the same effort on random words leaves it at 1.69%. The after-review figures assume a perfect reviewer who fixes every flagged word and breaks nothing.",
-      "Two of the study's own numbers were wrong and were caught: a capture simulation that darkened the right edge, where Arabic lines start, made about half the errors look missed, and the first bootstrap resampled page images independently, which made every interval too narrow. Both are fixed, and the fix is in the result above.",
-    ],
-    tags: ["Tesseract", "Arabic OCR", "bootstrap", "calibration", "Python"],
-    links: [
-      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/arabic-ocr-heatmap" },
-    ],
-    visual: {
-      key: "ocrheat",
-      color: "#2dd4bf",
-      alt: "An Arabic page with every word coloured by OCR confidence, green through amber to red, while the flag threshold sweeps across the page and the red set grows and shrinks.",
-    },
-  },
-];
-
-/* ---- 05 Deploy: the nine systems in the grid ---- */
+/* ---- 05 Deploy: the ten systems in the grid ---- */
 export const projects = [
   {
     figure: { key: "khidmaty", color: "#a78bfa", alt: "A complaint routed: three chips lighting up with its category, priority and responsible body." },
@@ -430,6 +404,34 @@ export const projects = [
       model: "Field parsing for vendor, date, totals and line items.",
       eval: "A field-level accuracy benchmark kept in the repository.",
       ship: "One command, offline, writing JSON and CSV.",
+    },
+  },
+  {
+    figure: {
+      key: "ocrheat",
+      color: "#2dd4bf",
+      alt: "An Arabic page with every word coloured by OCR confidence, green through amber to red, while the flag threshold sweeps across the page.",
+    },
+    slug: "arabic-ocr-heatmap",
+    title: "Arabic OCR Confidence Heatmap",
+    category: "CV",
+    subtitle: "Where the OCR errors actually are, measured instead of assumed",
+    meta: "6.4% of words flagged at threshold 80 \u00b7 54\u201389% of boxed errors caught \u00b7 WER 1.81% \u2192 0.63%",
+    bullets: [
+      "Flagging 6.4% of the words at confidence 80 catches 54% to 89% of the errors that have a box, on 8 held-out pages, as a 95% interval. A word Tesseract misses outright gets no box and no colour, so that ceiling is stated rather than hidden.",
+      "Reviewing only the flagged words takes the word error rate from 1.81% to 0.63%; spending the same effort on random words leaves it at 1.69%. The after-review figures assume a perfect reviewer.",
+      "Two of the study's own numbers were wrong and were caught: a capture simulation that darkened the right edge, where Arabic lines start, and a first bootstrap that resampled pages independently. Both are fixed, and the fix is in the result above.",
+    ],
+    tags: ["Tesseract", "Arabic OCR", "bootstrap", "calibration", "Python"],
+    links: [
+      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/arabic-ocr-heatmap" },
+    ],
+    trace: {
+      input: "8 held-out Arabic pages, each clean and with simulated capture.",
+      prep: "Tesseract with the Arabic model: a box and a confidence for every word.",
+      model: "No new model. Raw Tesseract confidence, thresholded at 80.",
+      eval: "6.4% flagged, 54\u201389% of boxed errors caught, WER 1.81% \u2192 0.63% against 1.69% at random.",
+      ship: "A demo that colours the page, and the report with its intervals.",
     },
   },
   {

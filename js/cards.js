@@ -615,7 +615,13 @@ const ocrheat = {
   draw(ctx, W, H, t, C) {
     frame(ctx, W, H, C.color);
 
-    const px = W * 0.09, py = H * 0.15, pw = W * 0.82, ph = H * 0.70;
+    /* a strip is 124px tall, a hero shot is not: keep the page clear of the
+       labels and the words big enough to read at both sizes */
+    const compact = H < 200;
+    const px = W * (compact ? 0.06 : 0.09);
+    const py = H * (compact ? 0.24 : 0.15);
+    const pw = W * (compact ? 0.88 : 0.82);
+    const ph = H * (compact ? 0.60 : 0.70);
 
     /* the flag threshold sweeps from 45 to 90 and back */
     const cycle = mod(t, 11) / 11;
@@ -636,7 +642,7 @@ const ocrheat = {
     rr(ctx, px, py, pw, ph, 3);
     ctx.clip();
 
-    const fs = Math.max(7, Math.round(ph * 0.066));
+    const fs = compact ? Math.max(8, Math.round(ph * 0.115)) : Math.max(7, Math.round(ph * 0.066));
     const lh = fs * 1.6;
     const R = px + pw * 0.95, L = px + pw * 0.05;
     const top = py + ph * 0.16;
